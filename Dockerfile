@@ -7,6 +7,9 @@ RUN npm ci --omit=dev
 
 COPY . .
 
-EXPOSE 8000
+RUN chown -R 1000:1000 /app
+USER 1000
+
+EXPOSE 7860
 
 CMD ["npm", "start"]

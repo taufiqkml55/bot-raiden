@@ -1,3 +1,13 @@
+---
+title: Discord AI Bot
+emoji: 🤖
+colorFrom: purple
+colorTo: indigo
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Discord AI Chatbot (Dengan Personalisasi Penuh)
 
 Bot Discord AI yang bisa membalas pesan seperti teman ngobrol dengan kepribadian, gaya bicara, dan ingatan percakapan yang bisa kamu atur sesuka hati.
@@ -69,3 +79,24 @@ Buka file `persona.json` dan edit bagian `systemPrompt` pada preset yang aktif (
    - `PORT=8000`
 6. Klik **Deploy** dan tunggu hingga status menjadi **Healthy**.
 7. *(Penting)* Jika bot sudah online di Koyeb, matikan bot yang berjalan di PC lokal agar tidak membalas pesan dua kali.
+
+---
+
+## Deploy ke Hugging Face Spaces (Gratis)
+1. Buat akun di [Hugging Face](https://huggingface.co/) lalu klik **New Space**.
+2. Isi nama Space, pilih **SDK: Docker** -> **Blank**, pilih **CPU basic (free)**, lalu pilih **Private** (disarankan) dan klik **Create Space**.
+3. Upload file proyek dari folder `D:\discord-ai-bot\bot raiden` ke Space (bisa lewat menu **Files -> Add file -> Upload files** atau `git push`).
+   - **PENTING:** **Jangan** upload folder `node_modules` dan **jangan** upload file `.env`!
+   - Yang di-upload cukup: `Dockerfile`, `.dockerignore`, `package.json`, `package-lock.json`, `persona.json`, `README.md`, dan folder `src/`.
+4. Masuk ke tab **Settings** di Space -> bagian **Variables and secrets** -> klik **New secret** untuk setiap kunci rahasia:
+   - `DISCORD_TOKEN` = token bot Discord kamu
+   - `GEMINI_API_KEY` = API key Gemini kamu
+   (Lalu di **Variables**, tambahkan: `AI_PROVIDER=gemini`, `GEMINI_MODEL=gemini-3.5-flash-lite`, `MAX_OUTPUT_TOKENS=220`, `MAX_HISTORY_MESSAGES=10`, `TEMPERATURE=0.8`)
+5. Space akan otomatis build dan statusnya berubah menjadi **Running** (bot langsung online!).
+6. *(Penting)* Jika bot sudah online di Hugging Face Spaces, matikan bot lokal di PC agar tidak membalas pesan dua kali.
+
+## Cara Ping Gratis Agar Tidak Sleep (UptimeRobot)
+1. Buka URL langsung Space kamu (formatnya: `https://<username>-<nama-space>.hf.space` — bisa dilihat di menu **Embed this Space** -> **Direct URL** pada titik tiga di kanan atas Space).
+   - *Catatan:* Untuk fitur ping dari luar, Space perlu disetel ke **Public** (aman selama token/API key disimpan di **Settings -> Secrets**, bukan di file!).
+2. Daftar akun gratis di [UptimeRobot](https://uptimerobot.com/) atau [cron-job.org](https://cron-job.org/).
+3. Klik **Add New Monitor** -> pilih **HTTP(s)** -> masukkan Direct URL `https://<username>-<nama-space>.hf.space` -> set interval ke **5 minutes** -> Save.

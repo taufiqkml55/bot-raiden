@@ -232,8 +232,8 @@ function parseIdList(value) {
   );
 }
 
-// Mini HTTP server untuk healthcheck platform cloud (seperti Koyeb / Render)
-const PORT = Number.parseInt(process.env.PORT ?? '8000', 10) || 8000;
+// Mini HTTP server untuk healthcheck platform cloud (Hugging Face Spaces / Koyeb / Render)
+const PORT = Number.parseInt(process.env.PORT ?? '7860', 10) || 7860;
 const healthServer = http.createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'text/plain' });
   res.end('OK');
